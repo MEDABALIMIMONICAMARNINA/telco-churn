@@ -45,6 +45,8 @@ Decision threshold: _____ chosen because the cost of a retention offer
 is low compared with the revenue lost from a churned customer.
 
 ## Dashboard
+[Download the dashboard report (PDF)](dashboard/Telco_Churn_Dashboard.pdf)
+
 ![Dashboard overview](dashboard/screenshot_1.png)
 ![Impact calculator](dashboard/screenshot_2.png)
 
