@@ -11,7 +11,7 @@ def load():
 df = load()
 
 st.title("Customer Churn Risk Dashboard")
-st.caption("Predictions on a held-out test set (20% of customers).")
+st.caption("Predictions on a held-out test set (20% of customers). Risk scores rank customers relative to each other; they are not calibrated probabilities.")
 
 # ---- Sidebar filters ----
 st.sidebar.header("Filters")
@@ -27,7 +27,7 @@ view = df[df["Contract"].isin(contracts) & df["risk_tier"].isin(tiers)]
 c1, c2, c3, c4 = st.columns(4)
 c1.metric("Customers", f"{len(view):,}")
 c2.metric("Actual churn rate", f"{view['actual_churn'].mean():.1%}")
-c3.metric("Avg churn probability", f"{view['churn_probability'].mean():.1%}")
+c3.metric("Avg risk score", f"{view['churn_probability'].mean():.1%}")
 c4.metric("High-risk customers", f"{(view['risk_tier'] == 'High').sum():,}")
 
 # ---- Charts ----
@@ -74,7 +74,7 @@ st.subheader("Top 50 at-risk customers")
 cols = ["customerID", "churn_probability", "risk_tier", "top_driver",
         "Contract", "tenure", "MonthlyCharges"]
 st.dataframe(
-    view.sort_values("churn_probability", ascending=False).head(50)[cols],
+    view.sort_values("churn_probability", ascending=False).head(50)[cols].rename(columns={"churn_probability": "risk_score"}),
     use_container_width=True, hide_index=True,
 )
 

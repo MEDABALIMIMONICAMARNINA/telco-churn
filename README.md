@@ -76,3 +76,34 @@ telco-churn/
 ├── requirements.txt
 └── README.md
 ```
+
+## Repo structure (diagram)
+
+```mermaid
+flowchart TD
+    R[telco-churn]
+    R --> D[data/raw]
+    R --> O[outputs]
+    R --> DB[dashboard]
+    R --> S1[train_export.py]
+    R --> S2[compare_models.py]
+    R --> M[model_table.md]
+    R --> RQ[requirements.txt]
+    R --> RM[README.md]
+    D --> D1[Telco-Customer-Churn.csv]
+    O --> O1[predictions.csv]
+    DB --> DB1[app.py]
+    DB --> DB2[screenshot_1.png]
+```
+
+## Pipeline
+
+```mermaid
+flowchart LR
+    A[Telco-Customer-Churn.csv] --> B[Clean and preprocess]
+    B --> C[Train XGBoost]
+    C --> D[Risk scores and top drivers]
+    D --> E[outputs/predictions.csv]
+    E --> F[Streamlit dashboard]
+    F --> G[Retention campaign impact]
+```
