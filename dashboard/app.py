@@ -72,7 +72,7 @@ with right2:
 # ---- Top at-risk table ----
 st.subheader("Top 50 at-risk customers")
 cols = ["customerID", "churn_probability", "risk_tier", "top_driver",
-        "Contract", "tenure", "MonthlyCharges", "InternetService", "PaymentMethod"]
+        "Contract", "tenure", "MonthlyCharges"]
 st.dataframe(
     view.sort_values("churn_probability", ascending=False).head(50)[cols],
     use_container_width=True, hide_index=True,
