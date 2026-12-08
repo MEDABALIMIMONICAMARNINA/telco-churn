@@ -1,5 +1,7 @@
 # Customer Churn Prediction & Retention Dashboard
 
+**Live demo:**  http://localhost:8501
+
 ## Business question
 Which telecom customers are most likely to leave, and which retention
 campaign is worth running?
