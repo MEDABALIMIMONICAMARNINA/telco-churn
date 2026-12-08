@@ -40,8 +40,11 @@ Churn rate is 26.5%, so the classes are imbalanced.
 | Random Forest | 0.529 | 0.770 | 0.627 | 0.842 |
 | XGBoost | 0.526 | 0.781 | 0.629 | 0.839 |
 
-Chosen model: _____ because _____.
-Decision threshold: _____ chosen because the cost of a retention offer
+All three models perform almost the same (ROC-AUC 0.839 to 0.842), so the choice between them is not driven by accuracy. Logistic Regression, the simplest and most interpretable model, matches the tree-based models on this dataset.
+
+**Chosen model: XGBoost.** It has the best F1 (0.629) while keeping recall near the top (0.781), and it is the model behind the dashboard's risk scores. Logistic Regression is a reasonable alternative if interpretability matters more than the small F1 gain.
+
+**Decision threshold: 0.5 (default).** The dashboard ranks customers by risk score and lets the user choose how many to target, so the campaign size is set by the slider rather than a fixed cutoff. A lower threshold would catch more churners at the cost of more false alarms, which is acceptable when a retention offer is cheap compared with the revenue lost from a churned customer.
 is low compared with the revenue lost from a churned customer.
 
 ## Dashboard
